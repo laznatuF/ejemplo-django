@@ -1,0 +1,43 @@
+{% load static %}
+<!-- --->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'pedidos/css/styles.css' %}">
+</head>
+<body>
+    <h1>Tienda - Pedidos</h1>
+    <p>Sistema básico de gestión de pedidos.</p>
+    <h2> {{ familia.Padre }} </h2>
+
+    {% if edad > 30 %}
+    <h2> {{nombre}} tiene mas de 30</h2>
+    {% elif edad < 30 %}
+    <h2> {{ nombre }} tiene menos de 30</h2>
+    {% else %}
+    <h2> {{nombre}} tiene 30 años </h2>
+    {% endif %}
+
+    {% for i in mascotas %}
+    <h2>Mascota: {{ i }} </h2>
+    {% empty %}
+    <h2>No hay mascotas</h2>
+    {% endfor %}
+
+    {% for c,v in familia.items %}
+    <h2> {{c}} : {{v}} </h2>
+    {% endfor %}
+
+    <h3>Filtros</h3>
+    {{mascotas}}
+<br>
+    <a href="{% url 'detalle' %}">Ir a detalle</a>
+
+    <img src="{% static 'pedidos/img/image.png' %}" alt="">
+
+    <script src="{% static 'pedidos/js/app.js' %}" ></script>
+</body>
+</html>
